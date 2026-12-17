@@ -48,7 +48,7 @@
 </script>
 
 <div class="relative w-32 max-w-full aspect-square" role="img" aria-label={label}>
-  <div bind:this={container} class="w-full h-full" />
+  <div bind:this={container} class="w-full h-full"></div>
   {#if !ready}
     <span class="absolute inset-0 grid place-items-center text-2xl">{label}</span>
   {/if}

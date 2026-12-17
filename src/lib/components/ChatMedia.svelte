@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { fileURL, isTgs, type Media } from "$lib/chat";
+  import { fileURL, isTgs, type Media } from "#lib/chat.ts";
   import AnimatedSticker from "./AnimatedSticker.svelte";
 
   export let media: Media;
@@ -36,7 +36,7 @@
     <a href={url}>{label}</a>
   </video>
 {:else if url && (media.render === "audio" || type === "voice" || type === "audio")}
-  <audio src={url} aria-label={label} controls preload="none" class="max-w-full" />
+  <audio src={url} aria-label={label} controls preload="none" class="max-w-full"></audio>
 {:else if url && media.render === "image" && type !== "document"}
   <a href={url} target="_blank" rel="noreferrer">
     <img

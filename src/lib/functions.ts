@@ -1,14 +1,10 @@
-import type { GitHubOrgsAPIResponseType } from "$types";
-
+import type { GitHubOrgsAPIResponseType } from "../app.d.ts";
 
 export const getOrgMembers = async (): Promise<GitHubOrgsAPIResponseType[]> => {
   const response = await fetch("https://api.github.com/orgs/gnuweeb/members");
   const data: GitHubOrgsAPIResponseType[] = await response.json();
 
-  data.sort((
-    left: GitHubOrgsAPIResponseType,
-    right: GitHubOrgsAPIResponseType
-  ) => {
+  data.sort((left: GitHubOrgsAPIResponseType, right: GitHubOrgsAPIResponseType) => {
     const usernameA = left.login.toLowerCase();
     const usernameB = right.login.toLowerCase();
     if (usernameA < usernameB) return -1;
@@ -17,17 +13,16 @@ export const getOrgMembers = async (): Promise<GitHubOrgsAPIResponseType[]> => {
   });
 
   return data;
-}
-
+};
 
 const hashCode = (name: string) => {
-  var hash = 0;
-  for (var i = 0; i < name.length; i++) {
-      var character = name.charCodeAt(i);
-      hash = ((hash << 5) - hash) + character;
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    const character = name.charCodeAt(i);
+    hash = (hash << 5) - hash + character;
   }
   return Math.abs(hash);
-}
+};
 
 export const getFixedRandomColor = (name: string) => {
   const colorData: Record<string, string> = {
@@ -47,25 +42,25 @@ export const getFixedRandomColor = (name: string) => {
     violet: "text-violet-400 border-violet-400",
     fuchsia: "text-fuchsia-400 border-fuchsia-400",
     pink: "text-pink-400 border-pink-400",
-    rose: "text-rose-400 border-rose-400",
+    rose: "text-rose-400 border-rose-400"
   };
   const colorNames = Object.keys(colorData);
   return colorData[colorNames[hashCode(name) % colorNames.length]].split(" ");
-}
+};
 
 export const dateFormat = (date: string, amPm: boolean = false): string => {
   const ts = new Date(date);
-  const today = (new Date()).getTimezoneOffset();
+  const today = new Date().getTimezoneOffset();
   const visitorDate = ts.getTimezoneOffset();
   const calc = Math.abs(today - visitorDate) / 60;
 
-  const visitorTime = new Date(ts.getTime() + (calc * 60 * 60 * 1000));
-  const localeTime = visitorTime.toLocaleString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
+  const visitorTime = new Date(ts.getTime() + calc * 60 * 60 * 1000);
+  const localeTime = visitorTime.toLocaleString("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
     hour12: amPm,
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
   });
 
   return localeTime;
-}
+};

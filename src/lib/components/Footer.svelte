@@ -7,6 +7,8 @@
       target="_blank"
       rel="noreferrer"
       class="text-sky-400 hover:underline"
-    >nexcolo.com</a>.
+    >
+      nexcolo.com
+    </a>.
   </p>
 </footer>

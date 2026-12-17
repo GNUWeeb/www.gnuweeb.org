@@ -1,5 +1,5 @@
-import { getOrgMembers } from "$lib";
-import { fileURL, getRecentMessages, isTgs } from "$lib/chat";
+import { getOrgMembers } from "#lib";
+import { fileURL, getRecentMessages, isTgs } from "#lib/chat.ts";
 import type { PageServerLoad } from "./$types";
 
 // Keep animated stickers playable in the static snapshot without cross-origin fetches.

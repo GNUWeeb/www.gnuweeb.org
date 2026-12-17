@@ -1,43 +1,36 @@
 <script lang="ts">
-  import OrganizationMembers from "$components/OrganizationMembers.svelte";
-  import RecentMessages from "$components/RecentMessages.svelte";
-  import Sponsor from "$components/Sponsor.svelte";
+  import OrganizationMembers from "#lib/components/OrganizationMembers.svelte";
+  import RecentMessages from "#lib/components/RecentMessages.svelte";
+  import Sponsor from "#lib/components/Sponsor.svelte";
 
   export let data;
-  let copyBtnEl: HTMLButtonElement;
+  let copied = false;
   let copyTxtEl: HTMLButtonElement;
   let innerWidth: number = 9999;
 
   const copyText = () => {
     navigator.clipboard.writeText(copyTxtEl.innerText);
-    copyBtnEl.innerText = "Copied!";
-    copyBtnEl.classList.add("bg-neutral-800");
-    setTimeout(function () {
-      copyBtnEl.innerText = "Copy";
-      copyBtnEl.classList.remove("bg-neutral-800");
+    copied = true;
+    setTimeout(() => {
+      copied = false;
     }, 3000);
-  }
+  };
 </script>
-
 
 <!-- RECENT MESSAGES SECTION | RIGHT -->
 {#if innerWidth >= 1280}
   <section class="hidden xl:flex flex-col py-5 max-h-screen">
-    <RecentMessages data={data.recentMsgData} innerWidth={innerWidth}/>
+    <RecentMessages data={data.recentMsgData} {innerWidth} />
   </section>
 {/if}
 
 <!-- CONTENT PROFILE | CENTER -->
 <section class="flex min-w-0 flex-col space-y-3 md:px-3">
-
   <!-- PROFILE SECTION -->
-  <div class="border border-neutral-800 rounded-b-xl overflow-hidden w-full md:max-w-lg lg:max-w-3xl">
-    <img
-      src="/img/profile-cover.jpg"
-      alt=""
-      draggable="false"
-      style="filter: brightness(70%);"
-    >
+  <div
+    class="border border-neutral-800 rounded-b-xl overflow-hidden w-full md:max-w-lg lg:max-w-3xl"
+  >
+    <img src="/img/profile-cover.jpg" alt="" draggable="false" style="filter: brightness(70%);" />
     <div class="relative flex flex-col px-5 py-3 space-x-3 space-y-3">
       <div class="flex space-x-1 md:space-x-2 lg:space-x-3 pb-5 border-b border-neutral-800">
         <div class="-mt-16">
@@ -49,9 +42,7 @@
           />
         </div>
         <div class="flex justify-between w-full">
-          <div class="text-2xl md:text-3xl font-bold">
-            GNU/Weeb
-          </div>
+          <div class="text-2xl md:text-3xl font-bold">GNU/Weeb</div>
           <div>
             <a
               href="https://github.com/GNUWeeb"
@@ -86,13 +77,9 @@
         <p class="w-full opacity-70">
           We are working to build a community through open source technology.
         </p>
-        <blockquote
-          class="px-3 border-l-4 pl-3 !my-7 text-sm border-neutral-200"
-        >
+        <blockquote class="px-3 border-l-4 pl-3 !my-7 text-sm border-neutral-200">
           <span class="not-italic font-bold select-none">Note:</span><br />
-          <span class="opacity-80 pb-1">
-            Members on GitHub must have two-factor auth.
-          </span>
+          <span class="opacity-80 pb-1"> Members on GitHub must have two-factor auth. </span>
         </blockquote>
       </div>
     </div>
@@ -103,40 +90,40 @@
   <!-- RECENT MESSAGES SECTION - MOBILE | RIGHT -->
   {#if innerWidth < 1280}
     <div class="flex flex-col max-h-screen">
-      <RecentMessages data={data.recentMsgData} innerWidth={innerWidth}/>
+      <RecentMessages data={data.recentMsgData} {innerWidth} />
     </div>
   {/if}
 
   <!-- MEMBER LIST SECTION - MOBILE | RIGHT -->
   <div class="flex xl:hidden flex-col max-h-screen w-full md:w-auto">
-    <OrganizationMembers data={data.memberListData}/>
+    <OrganizationMembers data={data.memberListData} />
   </div>
 
   <!-- MAILING LIST SECTION -->
   <div class="border border-neutral-800 rounded-xl overflow-hidden max-w-3xl">
-    <div
-      class="flex px-5 py-2 border-b border-neutral-800 justify-between items-center"
-    >
+    <div class="flex px-5 py-2 border-b border-neutral-800 justify-between items-center">
       <h1 class="text-lg font-bold text-center w-full select-none">Mailing List</h1>
     </div>
     <div class="px-5 py-3 text-sm">
-      <div class="overflow-hidden flex items-center justify-between border rounded-lg
+      <div
+        class="overflow-hidden flex items-center justify-between border rounded-lg
               border-neutral-900 font-mono"
       >
         <button
-          bind:this={copyTxtEl} on:click={copyText}
+          bind:this={copyTxtEl}
+          on:click={copyText}
           class="px-3 py-2 select-none cursor-pointer w-full"
         >
           gwml@vger.gnuweeb.org
         </button>
         <button
-          bind:this={copyBtnEl} on:click={copyText}
+          class:bg-neutral-800={copied}
+          on:click={copyText}
           class="w-fit py-2 px-3 border-l border-neutral-900 hover:border-neutral-800
               hover:bg-neutral-800 transition-colors duration-300 ease-in-out"
           title="Copy to Clipboard"
-
         >
-          Copy
+          {copied ? "Copied!" : "Copy"}
         </button>
       </div>
     </div>
@@ -144,9 +131,7 @@
 
   <!-- USEFUL LINKS SECTION -->
   <div class="border border-neutral-800 rounded-xl overflow-hidden max-w-3xl">
-    <div
-      class="flex px-5 py-2 border-b border-neutral-800 justify-between items-center"
-    >
+    <div class="flex px-5 py-2 border-b border-neutral-800 justify-between items-center">
       <h1 class="text-lg font-bold text-center w-full select-none">Useful Links</h1>
     </div>
     <div class="px-5 py-3 grid gap-3 grid-cols-2 text-sm">
@@ -191,9 +176,7 @@
           stroke-linejoin="round"
           class="w-5 h-5"
         >
-          <path
-            d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"
-          />
+          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4" />
           <path d="M19 17V5a2 2 0 0 0-2-2H4" />
           <path d="M15 8h-5" />
           <path d="M15 12h-5" />
@@ -251,12 +234,11 @@
       </a>
     </div>
   </div>
-
 </section>
 
 <!-- MEMBER LIST SECTION | RIGHT -->
 <section class="hidden xl:flex flex-col py-5 max-h-screen">
-  <OrganizationMembers data={data.memberListData}/>
+  <OrganizationMembers data={data.memberListData} />
 </section>
 
-<svelte:window bind:innerWidth/>
+<svelte:window bind:innerWidth />
